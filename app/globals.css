@@ -22,53 +22,162 @@
 body {
   min-height: 100vh;
 
-  background:
-    radial-gradient(circle at 8% 10%, rgba(255,255,255,.95) 0 14px, transparent 15px),
-    radial-gradient(circle at 80% 15%, rgba(255,255,255,.85) 0 10px, transparent 11px),
-    radial-gradient(circle at 20% 75%, rgba(255,255,255,.9) 0 9px, transparent 10px),
-    radial-gradient(circle at 90% 65%, rgba(255,255,255,.7) 0 8px, transparent 9px),
-    radial-gradient(circle at 40% 50%, rgba(255,255,255,.5) 0 5px, transparent 6px),
-    linear-gradient(
-      180deg,
-      #a9e8ff 0%,
-      #beefff 40%,
-      #f7fbff 70%,
-      #ffeef7 100%
-    );
-
-  background-size:
-    260px 260px,
-    300px 300px,
-    220px 220px,
-    260px 260px,
-    120px 120px,
-    cover;
+  background: linear-gradient(
+    180deg,
+    #9fdfff 0%,
+    #c7f0ff 38%,
+    #eefbff 70%,
+    #ffeaf5 100%
+  );
 
   background-attachment: fixed;
+  color: var(--foreground);
 }
 
+/* Chấm bi trắng */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
+  z-index: -1;
 
-  background-image:
-    radial-gradient(rgba(255,255,255,.55) 1px, transparent 1px);
+  background:
+    radial-gradient(circle, rgba(255,255,255,.95) 0 1.8px, transparent 2.4px),
+    radial-gradient(circle, rgba(255,255,255,.85) 0 2.8px, transparent 3.5px),
+    radial-gradient(circle, rgba(255,255,255,.75) 0 4px, transparent 5px);
 
-  background-size: 26px 26px;
+  background-size:
+    36px 36px,
+    90px 90px,
+    150px 150px;
 
-  opacity: .45;
+  background-position:
+    0 0,
+    20px 40px,
+    60px 80px;
+
+  opacity: .78;
+
+  animation: sparkle 6s ease-in-out infinite alternate;
 }
 
+/* Mây + Glow */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
+  z-index: -2;
 
   background:
-    radial-gradient(circle at 15% 20%, rgba(255,190,220,.18), transparent 260px),
-    radial-gradient(circle at 85% 10%, rgba(170,220,255,.18), transparent 240px),
-    radial-gradient(circle at 70% 80%, rgba(255,255,255,.2), transparent 300px);
+
+    /* Mây */
+    radial-gradient(
+      ellipse 260px 90px at 15% 18%,
+      rgba(255,255,255,.45),
+      transparent 70%
+    ),
+
+    radial-gradient(
+      ellipse 220px 80px at 82% 15%,
+      rgba(255,255,255,.35),
+      transparent 70%
+    ),
+
+    radial-gradient(
+      ellipse 300px 110px at 60% 78%,
+      rgba(255,255,255,.28),
+      transparent 70%
+    ),
+
+    /* Glow */
+    radial-gradient(
+      circle at 18% 22%,
+      rgba(255,190,220,.22),
+      transparent 260px
+    ),
+
+    radial-gradient(
+      circle at 85% 12%,
+      rgba(180,230,255,.20),
+      transparent 300px
+    ),
+
+    radial-gradient(
+      circle at 70% 82%,
+      rgba(255,255,255,.18),
+      transparent 340px
+    );
+
+  animation: cloudFloat 30s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Lấp lánh */
+@keyframes sparkle {
+
+  0%{
+    opacity:.55;
+    transform:translateY(0);
+  }
+
+  25%{
+    opacity:.95;
+    transform:translateY(-3px);
+  }
+
+  50%{
+    opacity:.7;
+    transform:translateY(-6px);
+  }
+
+  75%{
+    opacity:1;
+    transform:translateY(-2px);
+  }
+
+  100%{
+    opacity:.55;
+    transform:translateY(0);
+  }
+
+}
+
+/* Mây trôi */
+@keyframes cloudFloat {
+
+  0%{
+    transform:translateX(-2%) translateY(0);
+  }
+
+  25%{
+    transform:translateX(1%) translateY(5px);
+  }
+
+  50%{
+    transform:translateX(3%) translateY(8px);
+  }
+
+  75%{
+    transform:translateX(1%) translateY(3px);
+  }
+
+  100%{
+    transform:translateX(-2%) translateY(0);
+  }
+
+}
+
+/* Mobile */
+@media (max-width:768px){
+
+  body::before{
+    animation-duration:8s;
+  }
+
+  body::after{
+    animation-duration:38s;
+  }
+
 }

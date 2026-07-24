@@ -16,9 +16,10 @@ export default function StatusCard() {
 </div>
 
 <div className="mt-6 text-8xl font-black text-pink-500">
-  #028
+  #001
 </div>
             <p className="mt-6 text-gray-500">
+              HIỆN CHƯA MƠ ĐƠN 
               Cập nhật: 24/07/2026
             </p>
 
