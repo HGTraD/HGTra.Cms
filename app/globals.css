@@ -19,165 +19,510 @@
   }
 }
 
+/* ===========================
+   Body
+=========================== */
+
+/* ===========================
+   BODY
+=========================== */
+
 body {
   min-height: 100vh;
-
-  background: linear-gradient(
-    180deg,
-    #9fdfff 0%,
-    #c7f0ff 38%,
-    #eefbff 70%,
-    #ffeaf5 100%
-  );
-
-  background-attachment: fixed;
+  overflow-x: hidden;
   color: var(--foreground);
+  background: transparent;
 }
 
-/* Chấm bi trắng */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
+/* ===========================
+   GRADIENT
+=========================== */
+
+body::selection{
+  background:#ffc9df;
+  color:#444;
+}
+
+/* ===========================
+   GLOW
+=========================== */
+
+.background-glow{
+
+  position:fixed;
+  inset:0;
+
+  pointer-events:none;
 
   background:
-    radial-gradient(circle, rgba(255,255,255,.95) 0 1.8px, transparent 2.4px),
-    radial-gradient(circle, rgba(255,255,255,.85) 0 2.8px, transparent 3.5px),
-    radial-gradient(circle, rgba(255,255,255,.75) 0 4px, transparent 5px);
+
+    radial-gradient(circle at 15% 18%,
+      rgba(255,190,220,.22),
+      transparent 260px),
+
+    radial-gradient(circle at 82% 12%,
+      rgba(180,230,255,.18),
+      transparent 320px),
+
+    radial-gradient(circle at 70% 82%,
+      rgba(255,255,255,.18),
+      transparent 340px),
+
+    radial-gradient(circle at 50% 40%,
+      rgba(255,255,255,.08),
+      transparent 450px);
+
+  animation:glowMove 20s ease-in-out infinite alternate;
+
+}
+
+/* ===========================
+   DOTS
+=========================== */
+
+.background-dots{
+
+  position:fixed;
+  inset:0;
+
+  pointer-events:none;
+
+  opacity:.8;
+
+  background:
+
+    radial-gradient(circle,
+      rgba(255,255,255,.95) 0 1.5px,
+      transparent 2px),
+
+    radial-gradient(circle,
+      rgba(255,255,255,.75) 0 2.5px,
+      transparent 3px),
+
+    radial-gradient(circle,
+      rgba(255,255,255,.55) 0 4px,
+      transparent 5px);
 
   background-size:
-    36px 36px,
-    90px 90px,
-    150px 150px;
+
+      36px 36px,
+
+      90px 90px,
+
+      170px 170px;
 
   background-position:
-    0 0,
-    20px 40px,
-    60px 80px;
 
-  opacity: .78;
+      0 0,
 
-  animation: sparkle 6s ease-in-out infinite alternate;
+      18px 40px,
+
+      70px 90px;
+
+  animation:dotsFloat 12s ease-in-out infinite;
+
 }
 
-/* Mây + Glow */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -2;
+/* ===========================
+   SPARKLES
+=========================== */
 
-  background:
+.background-sparkles{
 
-    /* Mây */
-    radial-gradient(
-      ellipse 260px 90px at 15% 18%,
-      rgba(255,255,255,.45),
-      transparent 70%
-    ),
+  position:fixed;
+  inset:0;
 
-    radial-gradient(
-      ellipse 220px 80px at 82% 15%,
-      rgba(255,255,255,.35),
-      transparent 70%
-    ),
+  overflow:hidden;
 
-    radial-gradient(
-      ellipse 300px 110px at 60% 78%,
-      rgba(255,255,255,.28),
-      transparent 70%
-    ),
+  pointer-events:none;
 
-    /* Glow */
-    radial-gradient(
-      circle at 18% 22%,
-      rgba(255,190,220,.22),
-      transparent 260px
-    ),
-
-    radial-gradient(
-      circle at 85% 12%,
-      rgba(180,230,255,.20),
-      transparent 300px
-    ),
-
-    radial-gradient(
-      circle at 70% 82%,
-      rgba(255,255,255,.18),
-      transparent 340px
-    );
-
-  animation: cloudFloat 30s ease-in-out infinite;
-  will-change: transform;
 }
 
-/* Lấp lánh */
-@keyframes sparkle {
+.sparkle{
+
+  position:absolute;
+
+  left:var(--x);
+  top:var(--y);
+
+  width:var(--size);
+  height:var(--size);
+
+  border-radius:999px;
+
+  background:white;
+
+  box-shadow:
+
+    0 0 6px white,
+
+    0 0 12px rgba(255,255,255,.8);
+
+  opacity:.2;
+
+  animation:
+
+    sparkle var(--duration)
+    ease-in-out
+    infinite;
+
+  animation-delay:var(--delay);
+
+}
+
+/* ===========================
+   PARTICLES
+=========================== */
+
+.background-particles{
+
+  position:fixed;
+
+  inset:0;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+}
+
+.particle{
+
+  position:absolute;
+
+  left:var(--left);
+
+  bottom:-20px;
+
+  width:var(--size);
+
+  height:var(--size);
+
+  border-radius:999px;
+
+  background:rgba(255,255,255,.45);
+
+  filter:blur(.4px);
+
+  animation:
+
+    particleFloat var(--duration)
+    linear
+    infinite;
+
+  animation-delay:var(--delay);
+
+}
+
+/* ===========================
+   CLOUD
+=========================== */
+
+.background-cloud{
+
+  position:fixed;
+
+  width:340px;
+
+  height:120px;
+
+  border-radius:999px;
+
+  background:rgba(255,255,255,.16);
+
+  filter:blur(28px);
+
+  pointer-events:none;
+
+}
+
+.cloud-1{
+
+  top:8%;
+
+  left:-340px;
+
+}
+
+.cloud-2{
+
+  top:28%;
+
+  left:-420px;
+
+  width:250px;
+
+  height:90px;
+
+}
+
+.cloud-3{
+
+  top:56%;
+
+  left:-300px;
+
+  width:420px;
+
+  height:140px;
+
+}
+
+.cloud-4{
+
+  top:80%;
+
+  left:-380px;
+
+  width:300px;
+
+  height:100px;
+
+}
+/* ===========================
+   CLOUD ANIMATION
+=========================== */
+
+.cloud-1{
+  animation:cloudOne 60s linear infinite;
+}
+
+.cloud-2{
+  animation:cloudTwo 82s linear infinite;
+}
+
+.cloud-3{
+  animation:cloudThree 100s linear infinite;
+}
+
+.cloud-4{
+  animation:cloudFour 72s linear infinite;
+}
+
+/* ===========================
+   KEYFRAMES
+=========================== */
+
+@keyframes glowMove{
 
   0%{
-    opacity:.55;
+    transform:translate(-2%,0) scale(1);
+  }
+
+  50%{
+    transform:translate(1%,2%) scale(1.05);
+  }
+
+  100%{
+    transform:translate(3%,1%) scale(.98);
+  }
+
+}
+
+@keyframes dotsFloat{
+
+  0%{
     transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-6px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+@keyframes sparkle{
+
+  0%{
+    opacity:.15;
+    transform:scale(.6);
   }
 
   25%{
     opacity:.95;
-    transform:translateY(-3px);
+    transform:scale(1.2);
   }
 
   50%{
-    opacity:.7;
-    transform:translateY(-6px);
+    opacity:.4;
+    transform:scale(.8);
   }
 
   75%{
     opacity:1;
-    transform:translateY(-2px);
+    transform:scale(1.3);
   }
 
   100%{
-    opacity:.55;
-    transform:translateY(0);
+    opacity:.15;
+    transform:scale(.6);
   }
 
 }
 
-/* Mây trôi */
-@keyframes cloudFloat {
+@keyframes particleFloat{
 
   0%{
-    transform:translateX(-2%) translateY(0);
+    transform:translateY(0);
+    opacity:0;
   }
 
-  25%{
-    transform:translateX(1%) translateY(5px);
+  10%{
+    opacity:.35;
   }
 
-  50%{
-    transform:translateX(3%) translateY(8px);
-  }
-
-  75%{
-    transform:translateX(1%) translateY(3px);
+  60%{
+    opacity:.55;
   }
 
   100%{
-    transform:translateX(-2%) translateY(0);
+    transform:translateY(-120vh);
+    opacity:0;
   }
 
 }
 
-/* Mobile */
-@media (max-width:768px){
+@keyframes cloudOne{
 
-  body::before{
-    animation-duration:8s;
+  from{
+    transform:translateX(0);
   }
 
-  body::after{
-    animation-duration:38s;
+  to{
+    transform:translateX(calc(100vw + 520px));
+  }
+
+}
+
+@keyframes cloudTwo{
+
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(calc(100vw + 650px));
+  }
+
+}
+
+@keyframes cloudThree{
+
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(calc(100vw + 760px));
+  }
+
+}
+
+@keyframes cloudFour{
+
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(calc(100vw + 620px));
+  }
+
+}
+
+/* ===========================
+   CARD HOVER
+=========================== */
+
+.group,
+.card,
+.rounded-3xl,
+.rounded-\[40px\]{
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+
+}
+
+.group:hover,
+.card:hover,
+.rounded-3xl:hover,
+.rounded-\[40px\]:hover{
+
+  transform:translateY(-6px);
+
+  box-shadow:
+    0 18px 40px rgba(255,190,220,.18);
+
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+button,
+a{
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+
+}
+
+button:hover,
+a:hover{
+
+  transform:translateY(-2px);
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width:768px){
+
+  .background-dots{
+
+    opacity:.55;
+
+  }
+
+  .background-cloud{
+
+    filter:blur(22px);
+
+    opacity:.7;
+
+  }
+
+  .cloud-1{
+    animation-duration:42s;
+  }
+
+  .cloud-2{
+    animation-duration:55s;
+  }
+
+  .cloud-3{
+    animation-duration:70s;
+  }
+
+  .cloud-4{
+    animation-duration:50s;
+  }
+
+  .particle:nth-child(n+10){
+    display:none;
+  }
+
+  .sparkle:nth-child(n+18){
+    display:none;
   }
 
 }
