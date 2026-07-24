@@ -8,7 +8,7 @@ export default function Footer() {
         </h3>
 
         <p className="text-gray-500">
-          Commission ◈ Chibi ◈ Design ◈ Merchandise
+           Chibi ◈ Design ◈ Merchandise
         </p>
 
         <p className="text-sm text-gray-400">

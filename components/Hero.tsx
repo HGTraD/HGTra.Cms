@@ -3,10 +3,6 @@ export default function Hero() {
     <section className="relative mx-auto max-w-7xl overflow-hidden px-6 py-24">
 
       {/* Trang trí */}
-      <div className="absolute left-24 top-24 text-5xl opacity-60">☁️</div>
-      <div className="absolute right-24 top-20 text-4xl opacity-60">☁️</div>
-      <div className="absolute left-1/4 top-40 text-2xl text-yellow-300">⭐</div>
-      <div className="absolute right-1/3 top-52 text-2xl text-pink-300">✨</div>
 
       {/* Mascot trái */}
       <div className="absolute left-0 top-20 hidden lg:block">
@@ -45,7 +41,7 @@ export default function Hero() {
         </h2>
 
         <p className="mx-auto mt-8 max-w-xl text-lg leading-8 text-gray-600">
-           Commission ◈ Chibi ◈ Design ◈ Merchandise
+          Chibi ◈ Design ◈ Merchandise
         
         </p>
 
