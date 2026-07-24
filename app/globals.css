@@ -24,15 +24,10 @@ body {
 
   background:
     radial-gradient(circle at 8% 10%, rgba(255,255,255,.95) 0 14px, transparent 15px),
-
     radial-gradient(circle at 80% 15%, rgba(255,255,255,.85) 0 10px, transparent 11px),
-
     radial-gradient(circle at 20% 75%, rgba(255,255,255,.9) 0 9px, transparent 10px),
-
     radial-gradient(circle at 90% 65%, rgba(255,255,255,.7) 0 8px, transparent 9px),
-
     radial-gradient(circle at 40% 50%, rgba(255,255,255,.5) 0 5px, transparent 6px),
-
     linear-gradient(
       180deg,
       #a9e8ff 0%,
@@ -40,34 +35,6 @@ body {
       #f7fbff 70%,
       #ffeef7 100%
     );
-body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-
-    background-image:
-        radial-gradient(rgba(255,255,255,.55) 1px, transparent 1px);
-
-    background-size:26px 26px;
-
-    opacity:.45;
-}body::after{
-    content:"";
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-
-    background:
-        radial-gradient(circle at 15% 20%, rgba(255,190,220,.18), transparent 260px),
-
-        radial-gradient(circle at 85% 10%, rgba(170,220,255,.18), transparent 240px),
-
-        radial-gradient(circle at 70% 80%, rgba(255,255,255,.2), transparent 300px);
-
-}
-  background-attachment: fixed;
-}
 
   background-size:
     260px 260px,
@@ -78,4 +45,30 @@ body::before{
     cover;
 
   background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(rgba(255,255,255,.55) 1px, transparent 1px);
+
+  background-size: 26px 26px;
+
+  opacity: .45;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,190,220,.18), transparent 260px),
+    radial-gradient(circle at 85% 10%, rgba(170,220,255,.18), transparent 240px),
+    radial-gradient(circle at 70% 80%, rgba(255,255,255,.2), transparent 300px);
 }
