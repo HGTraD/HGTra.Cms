@@ -7,8 +7,7 @@ import Footer from "../components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-sky-200 via-sky-100 to-pink-50">
-      <Navbar />
+<main className="relative z-10 min-h-screen">      <Navbar />
       <Hero />
       <StatusCard />
       <ActionButtons />
