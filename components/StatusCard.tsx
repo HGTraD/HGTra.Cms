@@ -30,12 +30,8 @@ export default function StatusCard() {
               Next Open
             </p>
 
-            <div className="mt-6 text-7xl">
-              📅
-            </div>
-
             <div className="mt-6 text-6xl font-black text-sky-500">
-              20/08/2026
+              01/08/2026
             </div>
 
             <div className="mt-8 inline-block rounded-full bg-sky-100 px-6 py-3 font-semibold text-sky-600">
